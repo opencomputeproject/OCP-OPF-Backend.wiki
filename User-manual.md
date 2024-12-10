@@ -39,13 +39,13 @@ The device will be automatically mounted and first boot systemd services are lau
 
 This phase duration is highly dependent of the internet connection and associated speed. 
 
-![network](https://github.com/user-attachments/assets/91669c37-2381-4d94-84ff-09bd8d4b1dba)
+![splash6](https://github.com/user-attachments/assets/2711357c-f11e-4bfc-9562-df7f3cc1f23e)
 
 All services are setup after the coredhcp service is in running state. The lanbr0 IP address is the public management IP address of the switch and the webUI/API will answer to that address when all services are setup. No encryption is available as of today, and this is part of ongoing development. Please use HTTP protocol only.
 
 When fully started the UI splash screen will look like this
 
-![splash6](https://github.com/user-attachments/assets/2711357c-f11e-4bfc-9562-df7f3cc1f23e)
+![splash](https://github.com/user-attachments/assets/3671bef6-cc9e-47a9-9362-3b3447a5509d)
 
 And the switch is ready to be used.
 
