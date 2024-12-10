@@ -4,6 +4,14 @@
 
 We do recommend to use the 10G SFP WAN port as uplink, through an SFP+ connectivity or by using an RJ45 adapter leaving remaining RJ45 ports for BMC boots.
 
+ ## Storage configuration
+
+The Bananapi-R4 router can support an nvme M2 drive. We do recommend to install one with a minimum size of 128GB. The drive will be used to host the OpenBMC images, ROM images and all firmware images and revisions which will be distributed through the switch to the client.
+
+ ### Performance considerations
+
+Even if it is possible to use exclusively a microSD card to run the O/S and storage area of the device, it is recommended to use the nvme setup as to enhance performances. The iSCSI targets are going to be created into the available r/w storage area within the /var/lib/iscsi_disks mount point. If no nvme are detected all clients are going to read and write from the microSD card leading to poor I/O performances and increased wear of the device.
+
  ## Prepare the SD card
 
 Download a pre-compiled image [bpi-r4_jammy_6.8.0.img.gz](https://github.com/opencomputeproject/OCP-OPF-Backend/releases/download/v1/bpi-r4_jammy_6.8.0.img.gz) to a system with an microSD card reader. Install into the reader a microSD card which has a minimum size of 16GB (The current image is around 7GB) and issue the following commands after having identified the device number of your SD card reader (into our example rdisk2). 
