@@ -4,6 +4,14 @@
 
 We do recommend to use the 10G SFP WAN port as uplink, through an SFP+ connectivity or by using an RJ45 adapter leaving remaining RJ45 ports for BMC boots.
 
+ ## Prepare the SD card
+
+Download a pre-compiled image [bpi-r4_jammy_6.8.0.img.gz](https://github.com/opencomputeproject/OCP-OPF-Backend/releases/download/v1/bpi-r4_jammy_6.8.0.img.gz) to a system with an microSD card reader. Install into the reader a microSD card which has a minimum size of 16GB (The current image is around 7GB) and issue the following commands after having identified the device number of your SD card reader (into our example rdisk2). 
+
+`gunzip bpi-r4_jammy_6.8.0.img.gz`
+`dd bs=4M status=progress conv=notrunc,fsync if=bpi-r4_jammy_6.8.0.img of=/dev/rdisk2`
+
+
  ## First boot
 
 The first boot is requiring initial configuration and needs the serial port of the switch to be connected to a terminal as to provide basic setup parameters. The questions asked covers cluster mode, and HTTP Proxy requirement into the network to which the switch is connected to.
