@@ -53,9 +53,34 @@ And the switch is ready to be used.
 
  ### OpenBMC Tarball
  #### Tarball format
+
+The OpenBMC tarball to be provided to the switch must contain 3 files:
+- VERSION which will contain the firmware version contained into the tarball (5.10.17+git0+3c7d832a99-r0-proliant-g11-20241205225546 as an example).
+- boot.mtd which will contain a signed FIT image which will be provided through TFTP boot infrastructure.
+- iscsi.tgt which contains a r/w ext4 formatted flat file system which will be used as an iSCSI target input.
+
+When successfully unpacked by the switch each files will be stored into the following location as reference point:
+- /var/lib/iscsi_disks/images
+where a directory per image is created and named with the version number extracted from the tarball.
+
  #### Injecting OpenBMC tarball
+
+The tarball must be compressed by using the gzip format and will be post-processed by the API. A drag and drop can be performed to inject a new tarball. The drop zone is the chip pictogram which is available on the splash screen of the web interface.
+
+![splash8](https://github.com/user-attachments/assets/6e3aa622-5285-4f66-b023-897e1d2aa33f)
+
+When the whole process is successful, the newly uploaded OpenBMC image revision appears into the WebUI.
+
  #### Selecting default OpenBMC Image
+
+There is no default image. You can select one by clicking into the default column on the image version you are willing to promote.
+
+
+![splash9](https://github.com/user-attachments/assets/c2c4aa97-5d66-44eb-aa15-58d35d8bfe7b)
+
  #### Removing OpenBMC Image 
+
+To remove an image, simply ensure that the target image is not selected as default and click on the ID number of the image you are willing to remove into the WebUI.
 
  ### ROM 
  ### OCP Test and Validation pre-built images
