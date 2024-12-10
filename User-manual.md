@@ -45,6 +45,8 @@ All services are setup after the coredhcp service is in running state. The lanbr
 
 When fully started the UI splash screen will look like this
 
+![splash](https://github.com/user-attachments/assets/b845c9fe-7b18-4c1f-9b48-347141473e7d)
+
 
 And the switch is ready to be used.
 
