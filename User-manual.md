@@ -97,4 +97,23 @@ These scripts can be used as example to support other manufacturers.
 
  Client must support a uboot environment which can boot from the network with this basic set of command: dhcp, tftp and optionally wget. The dhcp command will be used to retrieve a default IP address on the management vlan, while the tftp command will be used to load a the fit image to the client. 
 
+You need to setup into uboot client environment 2 variables
+- your loadaddr, where the FIT image is going to be loaded and started into RAM. That address is board dependent and on HPE platform it must be set to 0x50000000 for gen11 machines: setenv loadaddr 0x50000000
+- your vlan number which must be set to 100: setenv vlan 100
+
+Then you can issue a DHCP command from uboot
+![dhcp](https://github.com/user-attachments/assets/0344483d-a4ac-4688-a618-391bf207c824)
+
+initial calls will take time and that is why you can see multiple broadcast. The switch configure the OpenBMC environment for a new client, and copy the relevant FIT image and iSCSI target into a dedicated area within its local storage device, as to ensure upcoming boot operations even if the OpenBMC image associated to that client is deleted from the repository of images.
+
+You can then issue a bootm command which will starts the kernel from memory.
+
+![newclient](https://github.com/user-attachments/assets/25eb2ca8-ed36-4c9b-af43-6da235fb6386)
+
+The client appears as new into the UI up to the time it is booted. While being into the new state (Red state), it can be removed to be reconfigured. 
+
+When booted the web UI will report the client as connected and being up.
+
  #### Removing client 
+
+While being into the new state or being shutdown(Red state), a client can be removed to be reconfigured or fully deleted by clicking on the ID number of the client.
