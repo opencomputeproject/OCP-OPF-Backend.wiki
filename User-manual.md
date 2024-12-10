@@ -114,6 +114,10 @@ The client appears as new into the UI up to the time it is booted. While being i
 
 When booted the web UI will report the client as connected and being up.
 
+ #### Client label
+
+Each client can be identified by a human readable label. The label can be edited at anytime within the web ui just by clicking on the current one and typing in the new one.
+
  #### Removing client 
 
 While being into the new state or being shutdown(Red state), a client can be removed to be reconfigured or fully deleted by clicking on the ID number of the client.
