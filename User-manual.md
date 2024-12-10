@@ -24,6 +24,31 @@ Download a pre-compiled image [bpi-r4_jammy_6.8.0.img.gz](https://github.com/ope
 
 The first boot is requiring initial configuration and needs the serial port of the switch to be connected to a terminal as to provide basic setup parameters. The questions asked covers cluster mode, and HTTP Proxy requirement into the network to which the switch is connected to.
 
+![splash1](https://github.com/user-attachments/assets/bd044370-8a29-4de7-a705-8cfc861b56c3)
+![splash3](https://github.com/user-attachments/assets/44d27f78-7dbe-46dc-8f58-2e596cad15b2)
+![splash2](https://github.com/user-attachments/assets/27f13eff-d4d2-458c-867a-cf555887fe26)
+
+In the case of a cluster configuration. The 10Gbp SFP LAN of both switch must be connected to each other to ensure heartbeat feature. After setup questions are answered the system will pursue boot and auto configure the storage devices. You can connect to the console as administrator with default credentials (root/bananapi) as to monitor filesystem creation and services setup.
+
+![fs](https://github.com/user-attachments/assets/d1788645-6f1f-47cc-9dac-218a2d9e6fbc)
+
+
+The device will be automatically mounted and first boot systemd services are launched. This includes:
+ - Retrieval of the ROM images from the Internet 
+ - Extraction of the ROM images and preparation for distribution to clients
+
+This phase duration is highly dependent of the internet connection and associated speed. 
+
+![network](https://github.com/user-attachments/assets/91669c37-2381-4d94-84ff-09bd8d4b1dba)
+
+All services are setup after the coredhcp service is in running state. The lanbr0 IP address is the public management IP address of the switch and the webUI/API will answer to that address when all services are setup. No encryption is available as of today, and this is part of ongoing development. Please use HTTP protocol only.
+
+When fully started the UI splash screen will look like this
+
+![splash](https://github.com/user-attachments/assets/80c8bd04-f97e-481a-82c6-5c88b9c3b5ad)
+
+And the switch is ready to be used.
+
  ## Configuration
 
  ### OpenBMC Tarball
