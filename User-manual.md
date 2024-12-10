@@ -83,8 +83,18 @@ There is no default image. You can select one by clicking into the default colum
 To remove an image, simply ensure that the target image is not selected as default and click on the ID number of the image you are willing to remove into the WebUI.
 
  ### ROM 
+
+Default ROM for HPE servers are downloaded from the Internet during the initial boot of the switch. The process is performed by using 2 scripts which are available into /usr/bin/rom and generate output into /var/lib/iscsi_disks/roms. For each manufacturer we have a set of scripts, one which is dedicated at downloading initial ROM file and one which is dedicated at post processing these files to extract required data to be transferred to the BMC. The intent of the ROM distribution solution is to provide a ready to flash or ready to use image which can be transferred to host by using eSPI protocol as an example. Usually ROM distribution files contains meta data which we are expecting to remove during that process.
+
+So for HPE servers the /usr/bin/rom/hpe contains both script which can be re-executed after initial setup to download potential ROM updates. They won't be run frequently by the system and the user is in charge at running them based on his/her requirement.
+
+These scripts can be used as example to support other manufacturers. 
+
  ### OCP Test and Validation pre-built images
  
  ### clients
  #### Starting client
+
+ Client must support a uboot environment which can boot from the network with this basic set of command: dhcp, tftp and optionally wget. The dhcp command will be used to retrieve a default IP address on the management vlan, while the tftp command will be used to load a the fit image to the client. 
+
  #### Removing client 
